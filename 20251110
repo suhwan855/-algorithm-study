@@ -1,0 +1,53 @@
+## 🔎 완전 검색(Brute Force) 정리
+
+완전 검색은 **가능한 모든 경우를 생성 → 검증(Test)** 하여 해를 찾는 기법입니다.  
+사람의 직관보다 **컴퓨터의 연산력(force)**에 의존한다는 의미에서 *brute-force*라고 부릅니다.
+
+### ✅ 특징
+- 구현이 **단순**하고 대부분의 문제에 **적용 가능**
+- 입력 규모가 **작을 때 유용**, 빠르게 프로토타입/정답 검증에 적합
+- 단점: 입력이 커지면 **시간복잡도 폭발** → 그리디/DP/가지치기 등으로 대체·개선 필요
+
+---
+
+## 1) 고지식한 검색(순차 검색, Sequential Search)
+
+리스트의 **처음부터 끝까지 차례로** 키를 비교해 찾는 방법.
+
+- 성공/실패 시점: 키를 발견하거나 끝까지 탐색했을 때
+- 시간복잡도: **O(n)** (최악/평균), 최선은 O(1)
+
+```python
+# Python
+def sequential_search(arr, key):
+    for i, v in enumerate(arr):
+        if v == key:
+            return i   # found index
+    return -1          # not found
+
+# 입력: 길이 6의 리스트 (예: [1, 2, 3, 3, 3, 4])
+def is_baby_gin(cards):
+    if len(cards) != 6: 
+        return False
+
+    cnt = [0] * 10
+    for c in cards:
+        cnt[c] += 1
+
+    sets = 0
+
+    # 1) Triplet 먼저 최대한 소거
+    for d in range(10):
+        while cnt[d] >= 3:
+            cnt[d] -= 3
+            sets += 1
+
+    # 2) Run 소거
+    for d in range(8):  # d, d+1, d+2
+        while cnt[d] > 0 and cnt[d+1] > 0 and cnt[d+2] > 0:
+            cnt[d]   -= 1
+            cnt[d+1] -= 1
+            cnt[d+2] -= 1
+            sets += 1
+
+    return sets == 2  # 6장 = 3장(셋) + 3장(셋)
